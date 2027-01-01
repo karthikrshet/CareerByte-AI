@@ -442,7 +442,7 @@ Founder & CEO – CodeMyFYP
 * Website: https://codemyfyp.com
 * GitHub: https://github.com/karthikrshet
 * LinkedIn: https://linkedin.com/in/karthikrshet
-* Portfolio: https://karthik-rajesh-shet.vercel.app/
+* Portfolio: https://karthikshet.com
 
 ---
 
