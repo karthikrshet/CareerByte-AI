@@ -55,7 +55,7 @@ export function ResumeDetailView({ resume }: ResumeDetailViewProps) {
     );
   }
 
-  const feedback = (latest.atsScore?.feedback as AtsFeedbackItem[]) ?? [];
+  const feedback = (latest.atsScore?.feedback as unknown as AtsFeedbackItem[] | undefined) ?? [];
 
   return (
     <div className="space-y-6">

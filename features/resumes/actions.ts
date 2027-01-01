@@ -28,7 +28,7 @@ export async function uploadResumeAction(
   });
 
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0]?.message ?? "Invalid input" };
+    return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
   }
 
   if (!file || file.size === 0) {
