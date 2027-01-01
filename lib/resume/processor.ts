@@ -5,7 +5,7 @@ import { parseResumeFile } from "@/lib/resume/parsers";
 import { extractSkills } from "@/lib/resume/skill-extractor";
 import { calculateAtsScore } from "@/lib/resume/ats-scorer";
 import { readResumeFile } from "@/lib/resume/storage";
-import type { ResumeFileType } from "@prisma/client";
+import type { Prisma, ResumeFileType } from "@prisma/client";
 
 export async function processResumeVersion(versionId: string): Promise<void> {
   await db.resumeVersion.update({
@@ -32,7 +32,7 @@ export async function processResumeVersion(versionId: string): Promise<void> {
         data: {
           status: "COMPLETED",
           rawText: parsed.rawText,
-          parsedData: parsed,
+          parsedData: parsed as unknown as Prisma.InputJsonObject,
           errorMessage: null,
           skills: {
             create: skills.map((skill) => ({
@@ -49,7 +49,7 @@ export async function processResumeVersion(versionId: string): Promise<void> {
               keywordScore: atsResult.keywordScore,
               structureScore: atsResult.structureScore,
               lengthScore: atsResult.lengthScore,
-              feedback: atsResult.feedback,
+              feedback: atsResult.feedback as unknown as Prisma.InputJsonArray,
             },
           },
         },
